@@ -1,0 +1,33 @@
+name: Validate Supabase Repo
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check migration naming convention
+        run: |
+          for f in supabase/migrations/*.sql; do
+            base="$(basename "$f")"
+            if ! [[ "$base" =~ ^[0-9]{3}_[a-z0-9_]+\.sql$ ]]; then
+              echo "Invalid migration filename: $base"
+              exit 1
+            fi
+          done
+
+      - name: Scan for accidental secrets
+        run: |
+          if grep -rnE "sbp_[a-zA-Z0-9]{20,}|eyJhbGciOi[a-zA-Z0-9._-]{20,}|BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY" supabase/ scripts/ docs/ .agents/; then
+            echo "Potential secret detected!"
+            exit 1
+          fi
+
+      - name: Syntax-check Python maintenance scripts
+        run: python3 -m py_compile scripts/*.py
