@@ -1,0 +1,31 @@
+# Supabase CLI local/temp state (NEVER commit)
+supabase/.temp/
+supabase/.branches/
+
+# Secrets & environment files (NEVER commit to public repo)
+.env
+.env.*
+!.env.example
+local.properties
+*.pem
+*.key
+*.p12
+*.keystore
+*.jks
+*credentials*.json
+*service-account*.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Node / Deno
+node_modules/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
