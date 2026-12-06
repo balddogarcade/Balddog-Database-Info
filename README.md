@@ -45,8 +45,19 @@ Balddog-Database-Info/
 - **Nunca** agregues `.env*`, `local.properties`, `supabase/.temp/`, tokens (`sbp_*`), `SUPABASE_SERVICE_ROLE_KEY` ni contraseñas de base de datos.
 - Los scripts en `scripts/` leen credenciales desde `local.properties` (ignorado por git, o fallback a `../Balddog-Android-App/local.properties`) o variables de entorno.
 
+## Scripts de Mantenimiento (`scripts/`)
+
+Los scripts en `scripts/` leen credenciales desde `local.properties` (ignorado por git, o fallback a `../Balddog-Android-App/local.properties`) o variables de entorno:
+
+- [`scripts/reset-arcade-stats.py`](scripts/reset-arcade-stats.py): Reinicia a cero estadísticas, récords, historial y bucket `replays` preservando catálogo y usuarios.
+- [`scripts/seed-growth-metrics.py`](scripts/seed-growth-metrics.py): Crea usuarios y partidas distribuidas por fecha e incrementa estadísticas de juegos (`--dry-run`, `--yes`, flags configurables).
+- [`scripts/enrich-games-metadata.py`](scripts/enrich-games-metadata.py), [`scripts/upload-covers-supabase.py`](scripts/upload-covers-supabase.py), [`scripts/upload-covers-ipfs.py`](scripts/upload-covers-ipfs.py): Utilidades de catálogo y portadas.
+
+Consulta [docs/DATABASE_MAINTENANCE.md](docs/DATABASE_MAINTENANCE.md) para ver instrucciones y ejemplos detallados.
+
 ## Documentación Adicional
 
 - [docs/SCHEMA_AND_RPC_OVERVIEW.md](docs/SCHEMA_AND_RPC_OVERVIEW.md)
 - [docs/EDGE_FUNCTIONS.md](docs/EDGE_FUNCTIONS.md)
 - [docs/DATABASE_MAINTENANCE.md](docs/DATABASE_MAINTENANCE.md)
+- [CHANGELOG.md](CHANGELOG.md)
