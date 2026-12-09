@@ -2,6 +2,11 @@
 
 Todos los cambios notables de **Balddog-Database-Info** se documentan en este archivo.
 
+## [2026-12-08]
+
+### Fixed
+- Migración [`supabase/migrations/079_fix_pang_score_config.sql`](supabase/migrations/079_fix_pang_score_config.sql) para corregir `VAL` en `score_config` de `pang` (eliminando `A:b0xH023C*10000000_` que sumaba `10000000` al puntaje cuando `0x023C=1`).
+
 ## [2026-12-06]
 
 ### Added
